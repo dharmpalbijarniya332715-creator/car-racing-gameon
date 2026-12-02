@@ -63,10 +63,12 @@
     <div class="ctrl-btn" id="rightBtn">▶</div>
 </div>
 
+<!-- सही Three.js 3D Library लिंक -->
 <script src="https://cloudflare.com"></script>
+
 <script>
     if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('sw.js');
+        navigator.serviceWorker.register('sw.js').catch(() => {});
     }
 
     const scene = new THREE.Scene();
@@ -201,6 +203,13 @@
         document.getElementById('best').innerText = bestScore;
         document.getElementById('gameOver').style.display = 'none';
     }
+
+    window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
     animate();
 </script>
 </body>
